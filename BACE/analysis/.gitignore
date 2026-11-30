@@ -4,6 +4,8 @@ __pycache__/
 /outputs/*
 !/outputs/snapshot/
 !/outputs/release_v1/
+!/outputs/release_v1_1/
+/figures_v4/draft_panels/
 # Example records quote source reports and full prompts; they stay local.
 /outputs/snapshot/canonical_examples.json
 !/outputs/00_data_landscape.html

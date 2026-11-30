@@ -1,0 +1,19 @@
+{
+  "release": "release_v1_1",
+  "adds_to": "release_v1",
+  "source_run": "results/main_v1",
+  "builder": "BACE/analysis/release_v1_1/export_release.py",
+  "builder_sha256": "81a461f88b1740db2d1dcdfa7fa944dada1c2fe6859539a44eb88dd03be84e6d",
+  "tables": {
+    "candidate_evidence.csv.gz": {
+      "rows": 94955,
+      "columns": [
+        "generation_case_id",
+        "dc_id",
+        "candidate_count",
+        "candidate_ec_ids"
+      ],
+      "sha256": "6a7fd95fc4c02742e9aa36c6e12d9d2c3735d199ade41f14a0e26bcdf5968d4e"
+    }
+  }
+}

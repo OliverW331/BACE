@@ -155,7 +155,7 @@ def item(cx, y, name, colour, label, sub, colw, isize=56):
     for ln in label:
         t(cx, yy, ln, 6, INK, "bold", "middle", maxw=colw); yy += 22
     for ln in sub:
-        t(cx, yy, ln, 5.4, INK2, anchor="middle", maxw=colw); yy += 20
+        t(cx, yy, ln, 5.5, INK2, anchor="middle", maxw=colw); yy += 20
     return yy
 
 
@@ -180,9 +180,9 @@ for (y0, lab, sub, col) in [(96, "Disclosure claims (DCs)", "from the disclosure
                             (356, "Evidence claims (ECs)", "from the retrieved evidence", EC)]:
     rect(568, y0, 334, 110, fill="white", stroke=col, sw=1.6)
     icon("list", 584, y0 + 30, 50, col)
-    t(648, y0 + 48, lab, 6, col, "bold", maxw=245); t(648, y0 + 74, sub, 5.4, INK2, maxw=245)
+    t(648, y0 + 48, lab, 6, col, "bold", maxw=245); t(648, y0 + 74, sub, 5.5, INK2, maxw=245)
 para(735, 256, "Extraction, patch review, atomicity review and deduplication; each claim keeps its period, "
-     "entity, scope and metric definition", 330, 5.3, INK2, anchor="middle")
+     "entity, scope and metric definition", 330, 5.5, INK2, anchor="middle")
 arrow(428, 116, 568, 116, INK2)                    # simulated disclosure -> DCs
 arrow(428, 414, 568, 414, INK2)                    # retrieved evidence -> ECs
 
@@ -191,32 +191,32 @@ module(980, 44, 380, 486, "Support assessment", "#e1e5ef", GREEN)
 rect(1003, 96, 334, 120, fill="white", stroke="#b3bbd3", sw=1.6)
 icon("filter", 1019, 128, 50, GREEN)
 t(1083, 148, "Candidate selection", 6, INK, "bold", maxw=245)
-para(1083, 174, "materially relevant ECs for each DC", 245, 5.4, INK2)
+para(1083, 174, "materially relevant ECs for each DC", 245, 5.5, INK2)
 arrow(1170, 218, 1170, 252, GREEN)
 rect(1003, 254, 334, 252, fill="white", stroke="#b3bbd3", sw=1.6)
 icon("link", 1019, 290, 50, GREEN)
 para(1083, 310, "Every minimal sufficient support set", 245, 6, INK, weight="bold")
-para(1083, 362, "ECs that jointly establish the complete DC", 245, 5.4, INK2)
+para(1083, 362, "ECs that jointly establish the complete DC", 245, 5.5, INK2)
 chip(1083, 466, "direct", DIRECT, 5.5); chip(1190, 466, "inferred", INFERRED, 5.5)
 curve(902, 151, 1003, 156, INK2, 2.2, head=True)
 curve(902, 411, 1003, 156, INK2, 2.2)
 
 # outputs
-outs = [("list-checks", DC, "Disclosure support rate", ["share of DCs with an accepted set"]),
-        ("list-checks", EC, "Evidence Claim Coverage Ratio", ["share of ECs in any accepted set"]),
+outs = [("list-checks", DC, "Disclosure Claim Support Rate", ["share of DCs with an accepted set"]),
+        ("list-checks", EC, "Evidence Claim Coverage Rate", ["share of ECs in any accepted set"]),
         ("triangle-alert", DIAG, "Primary diagnosis", ["for each unsupported DC,", "from six ordered rules"])]
 for i, (nm, col, l1, l2) in enumerate(outs):
     y0 = 84 + i * 128
     icon(nm, 1410, y0 + 6, 54, col)
     t(1480, y0 + 30, l1, 6.1, INK, "bold", maxw=338)
     for j, ln in enumerate(l2):
-        t(1480, y0 + 58 + j * 25, ln, 5.4, INK2, maxw=335)
+        t(1480, y0 + 58 + j * 25, ln, 5.5, INK2, maxw=335)
     arrow(1360, 290, 1402, y0 + 34, INK2, 2.2)
 # comparator note
-rect(1405, 456, 415, 74, fill="white", stroke=LINE, sw=1.4, rx=37, dash="8,6")
-icon("git-compare-arrows", 1424, 475, 36, MUTED)
-t(1474, 488, "Comparators: RAGChecker and RAGAS,", 5.2, INK2, maxw=335)
-t(1474, 512, "same inputs, their own claims and scores", 5.2, INK2, maxw=335)
+rect(1396, 456, 431, 74, fill="white", stroke=LINE, sw=1.4, rx=37, dash="8,6")
+icon("git-compare-arrows", 1412, 475, 36, MUTED)
+t(1458, 488, "Comparators: RAGChecker and RAGAS,", 5.5, INK2, maxw=358)
+t(1458, 512, "same inputs, their own claims and scores", 5.5, INK2, maxw=358)
 
 # ---------------------------------------------------------------- b: worked example
 Y = 575
@@ -241,12 +241,12 @@ y1 = Y + 262
 rect(X2, y1, 740, 162, fill="white", stroke=DIAG, sw=1.8, rx=10)
 chip(X2 + 18, y1 + 32, "Unsupported · factual boundary distortion", DIAG)
 para(X2 + 18, y1 + 62, "“" + ex["dc_fbd"]["text"] + "”", 705, 5.6, INK)
-para(X2 + 18, y1 + 94, "Rationale: " + ex["dc_fbd"]["rationale"], 705, 5.3, INK2, style="italic")
+para(X2 + 18, y1 + 94, "Rationale: " + ex["dc_fbd"]["rationale"], 705, 5.5, INK2, style="italic")
 y2 = Y + 444
 rect(X2, y2, 740, 150, fill="white", stroke=DC, sw=1.8, rx=10)
 chip(X2 + 18, y2 + 32, "Inferred support", INFERRED)
 para(X2 + 18, y2 + 62, "“" + ex["dc_inf"]["text"] + "”", 705, 5.6, INK)
-para(X2 + 18, y2 + 116, "Four minimal sufficient support sets: {EC1 or EC3} with {EC2 or EC4}", 705, 5.3, INK2)
+para(X2 + 18, y2 + 116, "Four minimal sufficient support sets: {EC1 or EC3} with {EC2 or EC4}", 705, 5.5, INK2)
 # connectors (inferred support-set membership; candidate without support)
 for e, y in zip(ex["ecs"], ec_y):
     curve(690, y, X2, y2 + 75, INFERRED, 3)
@@ -255,15 +255,15 @@ for e, y in zip(ex["ecs"], ec_y):
 # connector legend
 yl = Y + 590
 el.append(f'<line x1="60" y1="{yl}" x2="110" y2="{yl}" stroke="{INFERRED}" stroke-width="3"/>')
-t(122, yl + 7, "member of an accepted support set", 5.3, INK2)
+t(122, yl + 7, "member of an accepted support set", 5.5, INK2)
 el.append(f'<line x1="480" y1="{yl}" x2="530" y2="{yl}" stroke="{DIAG}" stroke-width="2.2" stroke-dasharray="7,6"/>')
-t(542, yl + 7, "candidate EC, no accepted support set", 5.3, INK2)
+t(542, yl + 7, "candidate EC, no accepted support set", 5.5, INK2)
 # disclosure-level outcome strip
 q = ex["disclosure"]
 yb = Y + 618
 rect(50, yb, 1740, 62, fill="#f4f3ef", stroke="none", rx=10)
 icon("list-checks", 66, yb + 13, 36, INK2)
-summary = (f"Whole disclosure:  Sd {r1(100 * q['bace_support_rate_all_dc'])}% "
+summary = (f"Whole disclosure:  DCSR {r1(100 * q['bace_support_rate_all_dc'])}% "
            f"({int(q['bace_supported_direct'] + q['bace_supported_inferred'])} of {int(q['bace_dc_count'])} DCs)   ·   "
            f"ECCR {r1(100 * q['bace_eccr'])}% ({int(q['bace_used_ec_count'])} of {int(q['bace_ec_count'])} ECs)   ·   "
            f"RAGChecker {r1(100 * q['ragchecker_faithfulness'])}%   ·   RAGAS {r1(100 * q['ragas_faithfulness'])}%")
@@ -271,7 +271,6 @@ t(118, yb + 39, summary, 5.8, INK, "bold", maxw=1650)
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="183mm" height="{H / 10}mm" viewBox="0 0 {W} {H}">'
        f'<rect width="{W}" height="{H}" fill="white"/>' + "".join(el) + "</svg>")
-svg = re.sub(r"Sd (\d)", r'S<tspan baseline-shift="sub" font-size="70%">d</tspan> \1', svg)
 (OUT / "fig1.svg").write_text(svg)
 for typ, extra in [("pdf", []), ("png", ["--export-dpi=300"])]:
     subprocess.run(["inkscape", str(OUT / "fig1.svg"), f"--export-type={typ}", *extra,

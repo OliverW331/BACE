@@ -3,15 +3,15 @@
 Writes tidy CSVs (also the per-panel Source Data) to
 BACE/analysis/outputs/figures_v3/fig3_data/. Intervals use the main report's
 procedure exactly: company clusters, 2,000 draws, numpy default_rng(20260921),
-ratio of sums. The quantity classifier is read from the frozen
-coding_rules_v1.json (checked by hash) and must reproduce 05_importance_strata.csv.
+ratio of sums. The quantity classifier is quantity_rules_v2
+(frozen 2026-11-29) and must reproduce quantity_support_v2.csv.
 
     BACE/.venv/bin/python -B BACE/analysis/figures_v3/prep_fig3.py
 """
 import hashlib
 import json
 import re
-import unicodedata
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -20,8 +20,6 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[3]
 SNAP = ROOT / "BACE/analysis/outputs/snapshot"
 REV = ROOT / "BACE/analysis/outputs/revision_2026-11"
-RULES_PATH = ROOT / "BACE/analysis/revision_2026-11/coding_rules_v1.json"
-RULES_SHA = "dda4981fff550c3bbac4e37a19c0a835f116f70a6f793f9d66a33ae02715adbc"
 OUT = ROOT / "BACE/analysis/outputs/figures_v3/fig3_data"
 OUT.mkdir(parents=True, exist_ok=True)
 SEED, DRAWS = 20260921, 2000
@@ -94,34 +92,33 @@ for k in ["mean", "low", "high"]:
     topic[k + "_pct"] = 100 * topic[k]
 topic[["topic", "disclosures", "mean_pct", "low_pct", "high_pct"]].to_csv(OUT / "c_topic_means.csv", index=False)
 
-# e: quantitative versus narrative DCs (pooled support)
-assert hashlib.sha256(RULES_PATH.read_bytes()).hexdigest() == RULES_SHA
-qt = json.loads(RULES_PATH.read_text())["importance_strata"]["Q_text"]
-REMOVE = [re.compile(p) for p in qt["remove_patterns"]]
-QUANT = re.compile(qt["quantity_pattern"])
-
-
-def q_text(text):
-    t = " ".join(unicodedata.normalize("NFKC", str(text)).casefold().split())
-    for p in REMOVE:
-        t = p.sub(" ", t)
-    return bool(QUANT.search(t))
-
-
+# e: quantitative versus narrative DCs (pooled support), quantity_rules_v2 (frozen 2026-11-29)
+sys.path.insert(0, str(ROOT / "BACE/analysis/revision_2026-11-29_quantity"))
+from classifier import states_quantity
+V2 = ROOT / "BACE/analysis/outputs/revision_2026-11-29_quantity"
 claims = claims.merge(m[["generation_case_id", "company_id"]], on="generation_case_id")
-claims["quant"] = claims.dc_text.map(q_text)
+claims["quant"] = claims.dc_text.map(states_quantity)
 claims["supported"] = claims.label.isin(["direct", "inferred"]).astype(int)
-ref = pd.read_csv(REV / "05_importance_strata.csv").query("stratum == 'Q_text'").set_index("level")
+ref = pd.read_csv(V2 / "quantity_support_v2.csv").set_index("group")
 e, er = [], []
 for lev, lab in [(True, "Quantity stated"), (False, "No quantity stated")]:
     g = claims[claims.quant == lev]
     est, lo, hi, r = summary(g.company_id, 100 * g.supported)
-    row = ref.loc[lev]
-    assert len(g) == row.dcs and np.allclose([est, lo, hi], 100 * row[["pooled_support", "low", "high"]].astype(float))
+    row = ref.loc[lab]
+    assert len(g) == row.dcs and np.allclose([est, lo, hi], row[["supported_pct", "low_pct", "high_pct"]].astype(float))
     comp = g.label.map(lambda l: l if l in ("direct", "inferred") else "unsupported").value_counts(normalize=True)
     e.append({"group": lab, "dcs": len(g), "supported_pct": est, "low_pct": lo, "high_pct": hi,
               "direct_pct": 100 * comp.get("direct", 0), "inferred_pct": 100 * comp.get("inferred", 0)})
     er.append(pd.DataFrame({"group": lab, "replicate_pct": r}))
 pd.DataFrame(e).to_csv(OUT / "e_quantity_support.csv", index=False)
 pd.concat(er).to_csv(OUT / "e_quantity_bootstrap.csv", index=False)
+# e: share of all DCs and of unsupported DCs by claim type (cited in Results)
+comp_rows = [{"group": lab, "dcs": int((claims.quant == lev).sum()),
+              "unsupported_dcs": int(((claims.quant == lev) & (claims.supported == 0)).sum())}
+             for lev, lab in [(True, "Quantity stated"), (False, "No quantity stated")]]
+ec = pd.DataFrame(comp_rows)
+ec["share_of_dcs_pct"] = 100 * ec.dcs / ec.dcs.sum()
+ec["share_of_unsupported_pct"] = 100 * ec.unsupported_dcs / ec.unsupported_dcs.sum()
+assert ec.dcs.sum() == 94955 and ec.unsupported_dcs.sum() == 42646
+ec.to_csv(OUT / "e_claim_type_composition.csv", index=False)
 print("ok", OUT)

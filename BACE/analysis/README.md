@@ -1,6 +1,6 @@
 # Main-experiment analysis
 
-This directory holds the analysis code for the main run. The article's figures and additional analyses are produced by `figures_v3/` and `revision_2026-11/` (see [below](#article-figures-and-additional-analyses)). The derived-data release is written by `release_v1/export_release.py`.
+This directory holds the analysis code for the main run. The article's figures and additional analyses are produced by `figures_v3/`, `figures_v4/` and `revision_2026-11*/` (see [below](#article-figures-and-additional-analyses)). The derived-data release is written by `release_v1/export_release.py`; `release_v1_1/export_release.py` writes the candidate-evidence table added in v1.1.0.
 
 ## Descriptive notebooks
 
@@ -86,18 +86,27 @@ repository root with the experiment environment (`BACE/.venv`) and R (4.2.2 used
    company-cluster bootstrap intervals). Boundary-type and quantity rules are read
    from `coding_rules_v1.json`, whose hash is recorded in `coding_rules_v1.sha256`.
    Results are written to `outputs/revision_2026-11/`.
-2. `figures_v3/prep_fig2.py`, `prep_fig3.py`, `prep_fig4.py` and `prep_ed.py`
+   `revision_2026-11-29_quantity/compute.py` applies the quantity rules of
+   `quantity_rules_v2.json`, which supersede the quantity rules above for Fig. 3c, written to
+   `outputs/revision_2026-11-29_quantity/`.
+   `revision_2026-11-27_eccr/eccr_age.py` computes evidence-claim participation by
+   source age and disclosure support by ECCR quartile (Fig. 4b–c), written to
+   `outputs/revision_2026-11-27_eccr/`.
+2. `figures_v3/prep_fig2.py`, `prep_fig3.py`, `prep_fig4.py`, `prep_fig5.py` and `prep_ed.py`
    write the tidy source data of each figure panel to `outputs/figures_v3/*_data/`.
-3. `figures_v3/fig2.R`, `fig3.R`, `fig4.R` and `ed_figs.R` draw Figs 2–4 and
-   Extended Data Figs 1–3. `figures_v3/fig1_svg.py` draws Fig. 1.
+   `figures_v4/prep_panels.py` and `prep_fig5.py` write the data of Figs 2d, 4d, 5c and 5e and of the
+   Fig. 5 examples to `outputs/figures_v4/`, from the `revision_2026-11-30_*` analyses.
+3. `figures_v4/fig2.R`, `fig3.R`, `fig4.R` and `fig5.R` draw Figs 2–5; `figures_v3/ed_figs.R` draws
+   Extended Data Figs 1–3 and `figures_v3/fig1_svg.py` draws Fig. 1. `figures_v3/fig2.R`, `fig3.R` and
+   `fig4.R` are earlier versions, superseded by `figures_v4/`.
 
 ```bash
 BACE/.venv/bin/python -B BACE/analysis/revision_2026-11/run_revision_analyses.py
 BACE/.venv/bin/python -B BACE/analysis/figures_v3/prep_fig2.py
-Rscript BACE/analysis/figures_v3/fig2.R
+Rscript BACE/analysis/figures_v4/fig2.R
 ```
 
 The other figures follow the same two-step pattern. Step 1 and the Fig. 1 and
-Fig. 4 case panels read the per-case outputs under `BACE/results/main_v1/cases/`,
+Fig. 5 case panels read the per-case outputs under `BACE/results/main_v1/cases/`,
 which are not tracked; the source data of every figure accompany the article.
 `figures_v3/COLOURS.md` documents the colour scheme shared by all figures.

@@ -60,6 +60,16 @@ for k in ["RAGChecker", "RAGAS"]:
     d["full_native_low_bace"] = (d.comparator_pct >= 99.999) & (d.bace_pct < 50)
     c.append(d)
 pd.concat(c).to_csv(OUT / "c_scatter.csv", index=False)
+# c: position of each disclosure relative to the line of equal scores (y = x)
+cs = pd.DataFrame([{"comparator": d.comparator.iloc[0], "disclosures": len(d),
+                    "bace_lower": int((d.bace_pct < d.comparator_pct - 1e-9).sum()),
+                    "equal": int(((d.bace_pct - d.comparator_pct).abs() <= 1e-9).sum()),
+                    "bace_higher": int((d.bace_pct > d.comparator_pct + 1e-9).sum()),
+                    "native_100": int((d.comparator_pct >= 99.999).sum()),
+                    "native_100_bace_below_50": int(d.full_native_low_bace.sum())} for d in c])
+assert (cs.bace_lower + cs.equal + cs.bace_higher == cs.disclosures).all()
+assert cs.native_100.tolist() == [155, 233] and cs.native_100_bace_below_50.tolist() == [30, 44]
+cs.to_csv(OUT / "c_summary.csv", index=False)
 
 # e: identical claims by stated year
 pairs = pd.read_csv(REV / "01_exact_pairs_ragas.csv").merge(m[["generation_case_id", "company_id"]], on="generation_case_id")
