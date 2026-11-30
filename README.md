@@ -1,6 +1,6 @@
 # BACE: Bidirectional Atomic Claim Evaluation
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24563001.svg)](https://doi.org/10.5281/zenodo.24563001)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24563000.svg)](https://doi.org/10.5281/zenodo.24563000)
 
 Code and derived data for the article *Evidence-grounded reliability of AI-generated sustainability disclosures* by Muchen Wang and Melissa Chapman (Department of Environmental Systems Science, ETH Zurich). Correspondence: melissa.chapman@usys.ethz.ch.
 
