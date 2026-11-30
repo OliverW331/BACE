@@ -50,7 +50,7 @@ The released tables are enough to recompute the per-disclosure Disclosure Claim 
 
 Please cite the article and the archived version of this repository:
 
-Wang, M. BACE: code and derived data for “Evidence-grounded reliability of AI-generated sustainability disclosures” (v1.1.0). Zenodo (2026). https://doi.org/10.5281/zenodo.24563000
+Wang, M. & Chapman, M. BACE: code and derived data for “Evidence-grounded reliability of AI-generated sustainability disclosures” (v1.1.0). Zenodo (2026). https://doi.org/10.5281/zenodo.24563000
 
 The concept DOI [10.5281/zenodo.24563000](https://doi.org/10.5281/zenodo.24563000) always resolves to the latest version.
 
